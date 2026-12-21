@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Apex Loop — Garage &amp; Grand Prix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="speed-lines"></div>
+
+<!-- Play Store Garage & Track Selector Screen -->
+<div id="start-screen">
+    <div class="start-panel garage-panel">
+        <div class="garage-header">
+            <div>
+                <p class="eyebrow">Apex Legends Edition</p>
+                <h1>APEX<span class="accent">LOOP</span></h1>
+            </div>
+            <div class="coins-pill" id="coins-display">🪙 500</div>
+        </div>
+
+        <!-- Car Selector & Stat Bars -->
+        <div class="difficulty-card">
+            <div class="section-head">
+                <span class="difficulty-title" id="car-name-label">Apex GT-X</span>
+                <span class="upgrade-badge" id="car-upg-label">LVL 0/3</span>
+            </div>
+            <div class="car-tabs" id="car-tabs"></div>
+            <div class="stat-grid">
+                <div class="stat-line"><span>SPD</span><div class="stat-bar"><div id="stat-spd"></div></div></div>
+                <div class="stat-line"><span>ACC</span><div class="stat-bar"><div id="stat-acc"></div></div></div>
+                <div class="stat-line"><span>HND</span><div class="stat-bar"><div id="stat-hnd"></div></div></div>
+                <div class="stat-line"><span>NOS</span><div class="stat-bar"><div id="stat-nos"></div></div></div>
+            </div>
+            <button id="car-action-btn" class="garage-sub-btn">Upgrade — 400 Coins</button>
+        </div>
+
+        <!-- Multi-Track Selector with 3-Star Badges -->
+        <div class="difficulty-card">
+            <span class="difficulty-title">Select Circuit</span>
+            <div class="track-list" id="track-list"></div>
+        </div>
+
+        <!-- Difficulty & Auto-Gas Toggle -->
+        <div class="difficulty-card">
+            <div class="section-head">
+                <span class="difficulty-title">AI Difficulty</span>
+                <label class="autogas-toggle"><input type="checkbox" id="autogas-check"> Auto-Gas</label>
+            </div>
+            <div class="difficulty-row">
+                <button class="diff-btn" data-diff="easy"><span class="diff-name">Easy</span></button>
+                <button class="diff-btn selected" data-diff="medium"><span class="diff-name">Medium</span></button>
+                <button class="diff-btn" data-diff="hard"><span class="diff-name">Hard</span></button>
+            </div>
+        </div>
+
+        <button id="start-btn">Race Now</button>
+    </div>
+</div>
+
+<div id="countdown-display"></div>
+
+<!-- Crash Auto-Restart Overlay (5s countdown) -->
+<div id="crash-screen">
+    <div class="crash-panel">
+        <p class="eyebrow crash-eyebrow">Vehicle Collision</p>
+        <h2>CRASHED!</h2>
+        <p class="crash-sub">Restarting race in <span id="crash-timer" class="crash-timer-num">5</span>s...</p>
+        <button id="crash-now-btn">Restart Now</button>
+        <button id="crash-menu-btn">Garage Menu</button>
+    </div>
+</div>
+
+<!-- Checkered Flag Finish Modal with Stars & Coins -->
+<div id="finish-screen">
+    <div class="crash-panel finish-panel">
+        <p class="eyebrow finish-eyebrow">Checkered Flag</p>
+        <h2 id="finish-rank-title">1ST PLACE!</h2>
+        <div id="finish-stars" class="finish-stars">★★★</div>
+        <p class="crash-sub" id="finish-time">Time: 0:00.0</p>
+        <p class="reward-line" id="finish-reward">+500 Coins</p>
+        <button id="finish-restart-btn">Race Again</button>
+        <button id="finish-menu-btn">Garage Menu</button>
+    </div>
+</div>
+
+<!-- Telemetry HUD -->
+<div id="hud">
+    <div class="hud-panel hud-lap">
+        <div class="hud-lap-row">
+            <span class="hud-label">POS</span>
+            <span id="pos-value" class="hud-value pos-accent">1</span>
+            <span id="pos-total" class="hud-of">/ 6</span>
+            <span class="hud-sep">|</span>
+            <span class="hud-label">LAP</span>
+            <span id="lap-value" class="hud-value">1</span>
+            <span id="lap-total" class="hud-of">/ 3</span>
+        </div>
+        <div id="race-timer" class="hud-timer">0:00.0</div>
+    </div>
+
+    <div class="hud-panel hud-diff">
+        <span id="diff-value" class="hud-diff-value">MEDIUM</span>
+    </div>
+
+    <div id="hud-toast">AIR TIME! +NITRO</div>
+
+    <div class="hud-panel hud-minimap">
+        <canvas id="minimap-canvas" width="168" height="128"></canvas>
+    </div>
+
+    <div class="hud-panel hud-cluster">
+        <div class="cluster-top">
+            <div class="gear-box">
+                <span class="hud-label-sm">GEAR</span>
+                <span id="gear-value">1</span>
+            </div>
+            <div class="speed-box">
+                <span id="speed-value" class="hud-speed-value">0</span>
+                <span class="hud-label">km/h</span>
+            </div>
+        </div>
+        <div class="gauge-row">
+            <span class="gauge-tag">RPM</span>
+            <div class="gauge-track"><div id="rpm-fill" class="gauge-fill"></div></div>
+        </div>
+        <div class="gauge-row">
+            <span class="gauge-tag nitro-tag">NOS</span>
+            <div class="gauge-track"><div id="nitro-fill" class="gauge-fill nitro-fill"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- Play Store Mobile Touch Controls (auto-active on touch devices) -->
+<div id="touch-controls">
+    <div class="touch-left">
+        <button class="touch-btn" data-key="a">◀</button>
+        <button class="touch-btn" data-key="d">▶</button>
+    </div>
+    <div class="touch-right">
+        <button class="touch-btn touch-drift" data-key="drift">DRIFT</button>
+        <button class="touch-btn touch-nitro" data-key="boost">NITRO</button>
+    </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

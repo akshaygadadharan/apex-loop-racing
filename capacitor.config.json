@@ -1,0 +1,16 @@
+{
+  "appId": "com.apexloop.racing",
+  "appName": "Apex Loop",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b1021",
+    "buildOptions": {
+      "releaseType": "AAB"
+    }
+  }
+}
