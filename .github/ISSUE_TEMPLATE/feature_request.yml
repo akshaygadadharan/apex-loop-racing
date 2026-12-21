@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new car, track, mechanic, or visual upgrade
+title: "[Feature]: "
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea
+      description: What would you like to add to Apex Loop?
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Why would it improve the game?
+      placeholder: Makes drifting / progression / visuals more fun because ...

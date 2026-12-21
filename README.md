@@ -5,11 +5,16 @@
 **A high-speed 3D browser & mobile racing game built with Three.js, Vite, and WebAudio.**  
 Real Lamborghini Aventador `.glb`, 3 winding elevated circuits, 7-speed V12 gearbox, drift-to-nitro physics, recorded multi-RPM engine audio, and Capacitor Android packaging.
 
+[![CI Build](https://github.com/akshaygadadharan/apex-loop-racing/actions/workflows/ci.yml/badge.svg)](https://github.com/akshaygadadharan/apex-loop-racing/actions/workflows/ci.yml)
 [![Vite](https://img.shields.io/badge/Vite-8.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.185-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![JavaScript](https://img.shields.io/badge/ES_Modules-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Android](https://img.shields.io/badge/Capacitor-Play_Store_Ready-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-24d66c?style=for-the-badge)](./LICENSE)
+
+<br/>
+
+**[▶ Play Live Demo](https://akshaygadadharan.github.io/apex-loop-racing/)** · **[🐛 Report Bug](https://github.com/akshaygadadharan/apex-loop-racing/issues/new?template=bug_report.yml)** · **[✨ Request Feature](https://github.com/akshaygadadharan/apex-loop-racing/issues/new?template=feature_request.yml)** · **[🤝 Contributing](./CONTRIBUTING.md)**
 
 </div>
 

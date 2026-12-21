@@ -52,9 +52,9 @@ export class AudioManager {
     async _tryLoadRecordedStems() {
         if (!this.ctx) return;
         const [lowBuf, highBuf, musicBuf] = await Promise.all([
-            this._loadBuffer('/audio/engine_low.mp3'),
-            this._loadBuffer('/audio/engine_high.mp3'),
-            this._loadBuffer('/audio/music.mp3')
+            this._loadBuffer('./audio/engine_low.mp3'),
+            this._loadBuffer('./audio/engine_high.mp3'),
+            this._loadBuffer('./audio/music.mp3')
         ]);
 
         if (lowBuf && highBuf) {

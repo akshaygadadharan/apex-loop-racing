@@ -355,7 +355,7 @@ export function createPlayer(bodyColor = 0x009fc4) {
     // ground alignment, clearcoat paint switching, steerable front wheels & spinning axles.
     const loader = new GLTFLoader();
     loader.load(
-        '/models/car.glb',
+        './models/car.glb',
         (gltf) => {
             const customCar = gltf.scene;
             const rawBox = new THREE.Box3().setFromObject(customCar);
